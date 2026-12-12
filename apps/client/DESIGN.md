@@ -51,7 +51,7 @@ One client for web, desktop (Tauri), iOS and Android. Native pages render on the
 - Forms: `.gh-form` stacks fields inside `DialogBody`; `.gh-form-grid` for two columns, `.gh-form-section` with a `legend` (or `.gh-form-heading`) for groups, `.gh-button-row` for a row of actions.
 - Fields: `.gh-field` puts the label above the control, then `.gh-hint` or `.gh-error`; `.gh-field-label` when the caption is not a `<label>`.
 - Inputs: `.gh-input` for input and textarea (controls in a `.gh-form` or directly in a `.gh-field` get it without the class); `.gh-mono` for code-like values.
-- Selects: `Select` (`src/ui/select.web.tsx`) with `<option>` children, never a native `<select>`; `clearable` makes it a list filter.
+- Selects: `Select` (`src/ui/select.web.tsx`) with `<option>` children, never a native `<select>`; `clearable` makes it a list filter. Following jim-uiux 1.12.1, long option labels wrap and the list scrolls within the viewport, leaving at least 8px at the top and bottom.
 - Choices: `.gh-check` (checkbox with an optional `small` line), `.gh-switch` (`button role="switch"` or a checkbox), `.gh-segmented` (buttons marked checked, pressed or selected), `.gh-tabs` under a bar or atop a dialog body.
 - Notes: `Callout` (`src/ui/callout.web.tsx`; `.gh-callout` with `.gh-callout-text`): warning by default, `tone` info, danger or neutral; the tint and the icon both say the level, the text keeps the body colour. Status is a `.gh-badge` (`data-tone` success, warning, danger, info, accent), several in a `.gh-chip-row`.
 - Explanations: `Info` (`src/ui/info.web.tsx`), the ⓘ beside a title, label or figure.
