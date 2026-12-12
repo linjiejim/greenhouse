@@ -181,7 +181,14 @@ function Listbox({
       label={label}
       point={{ x: point.x, y: point.y }}
       onClose={close}
-      panelStyle={{ minWidth: Math.max(160, point.width), maxHeight: 320, fontSize: 14, lineHeight: '20px' }}
+      panelStyle={{
+        minWidth: `min(${Math.max(160, point.width)}px, calc(100vw - 32px))`,
+        maxHeight: 'min(320px, calc(100dvh - 16px))',
+        overflowWrap: 'anywhere',
+        overscrollBehavior: 'contain',
+        fontSize: 14,
+        lineHeight: '20px',
+      }}
     >
       <div ref={list}>
         {choices.length ? (

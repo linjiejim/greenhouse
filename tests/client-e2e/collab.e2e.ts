@@ -86,6 +86,39 @@ test('project members on a phone-width browser open from the project sheet', asy
   await collabShot(page, 'project-members-390');
 });
 
+test('a short window keeps long member choices and the last focused option in view', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 620 });
+  await installCollab(page);
+  const users = Array.from({ length: 18 }, (_, i) => ({
+    id: `fixture${i}`,
+    nickname: i === 0 ? 'DEMO2026Q4SAMPLE0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789' : `示例成员${i + 1}`,
+    role: 'team',
+  }));
+  await page.route('**/api/projects/meta/users*', (route) => route.fulfill({ json: { users } }));
+  await ready(page, `/sheet/project?id=${PROJECT}`);
+  await page.getByRole('button', { name: '成员', exact: true }).click();
+  const dialog = page.getByTestId('project-members');
+  const person = dialog.getByRole('combobox', { name: '成员', exact: true });
+  await expect(person).toBeVisible();
+  await page.setViewportSize({ width: 375, height: 280 });
+  await person.press('ArrowDown');
+  const list = page.getByRole('listbox');
+  await expect(list.getByRole('option')).toHaveCount(users.length + 1);
+  await expect(list).toBeInViewport({ ratio: 1 });
+  expect(await list.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
+  await collabShot(page, 'choices-open-after');
+  await page.keyboard.press('End');
+  const last = list.getByRole('option').last();
+  await expect(last).toBeFocused();
+  await expect(last).toBeInViewport({ ratio: 1 });
+  await collabShot(page, 'choices-end-after');
+  await page.keyboard.press('Escape');
+  await expect(person).toBeFocused();
+  await expect(dialog).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(dialog).toHaveCount(0);
+});
+
 test('document sharing: the owner shares a private document, changes access and stops sharing', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   const f = await installCollab(page);
